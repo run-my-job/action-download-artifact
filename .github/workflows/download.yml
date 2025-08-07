@@ -1,19 +1,15 @@
 name: Download
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
+on: push
 
 jobs:
   wait:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Wait
         run: sleep 60
   download-latest:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -27,7 +23,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-search-workflow:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -41,7 +37,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-branch:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     if: github.ref == 'refs/heads/master'
     steps:
@@ -57,7 +53,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-pr:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     if: github.ref != 'refs/heads/master'
     steps:
@@ -73,7 +69,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-commit:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -88,7 +84,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-ref-branch:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     if: github.ref == 'refs/heads/master'
     steps:
@@ -104,7 +100,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-ref-commit:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -119,7 +115,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-multiple:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -134,7 +130,7 @@ jobs:
           cat artifact1/sha1 | grep $GITHUB_SHA
           cat artifact2/sha2 | grep $GITHUB_SHA
   download-regexp:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -152,7 +148,7 @@ jobs:
           ! test -d artifact/artifact
           ! test -f artifact.zip
   download-empty-conclusion:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -163,11 +159,11 @@ jobs:
           workflow: upload.yml
           name: artifact
           path: artifact
-          workflow_conclusion:
+          workflow_conclusion: null
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-skip-unpack:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -187,7 +183,7 @@ jobs:
           ! test -f artifact.zip
           unzip -l artifact/artifact.zip
   download-use-unzip:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -207,7 +203,7 @@ jobs:
           ! test -f artifact/artifact.zip
           cat artifact/sha | grep $GITHUB_SHA
   download-dry-run-exists:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -223,7 +219,7 @@ jobs:
       - name: Test
         run: test ${{ steps.download.outputs.dry_run }} == true
   download-dry-run-not-exists:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -239,7 +235,7 @@ jobs:
       - name: Test
         run: test ${{ steps.download.outputs.dry_run }} == false
   download-with-check-artifacts:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -254,7 +250,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-with-search-artifacts:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
@@ -269,7 +265,7 @@ jobs:
       - name: Test
         run: cat artifact/sha | grep $GITHUB_SHA
   download-regexp-with-search-artifacts:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs: wait
     steps:
       - name: Checkout
